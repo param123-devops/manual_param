@@ -7,8 +7,7 @@ on:
         type: string
       run_validation:
         required: true
-        type: boolean        
- 
+        type: boolean
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -17,5 +16,5 @@ jobs:
         run: |
           echo "application_name  ${{inputs.application_name}}"
           echo "run_validation  ${{inputs.run_validation}}"
-          echo "$GITHUB_OUTPUT"
+          
         
