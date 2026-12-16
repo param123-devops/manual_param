@@ -17,11 +17,11 @@ jobs:
           echo "application_name  ${{inputs.application_name}}"
           echo "run_validation  ${{inputs.run_validation}}"
           if [ "${{ inputs.run_validation }}" == "true" ]; then
-            echo "validation_status=success">>"$GITHUB_OUTPUT"
+            export validation_status=success            
           else
-            echo "validation_status=skipped">>"$GITHUB_OUTPUT"
+            export validation_status=skipped
           fi
-          echo $GITHUB_OUTPUT
+          echo $validation_status
            
           
         
