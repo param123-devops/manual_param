@@ -16,6 +16,12 @@ jobs:
         run: |
           echo "application_name  ${{inputs.application_name}}"
           echo "run_validation  ${{inputs.run_validation}}"
-          echo "$GITHUB_OUTPUT"
+          if [ "${{ inputs.run_validation }}" == "true" ]; then
+            echo "validation_status=success">>"$GITHUB_OUTPUT"
+          else
+            echo "validation_status=skipped">>"$GITHUB_OUTPUT"
+          fi
+          echo $GITHUB_OUTPUT
+           
           
         
