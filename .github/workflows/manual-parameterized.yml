@@ -16,5 +16,6 @@ jobs:
         run: |
           echo "application_name  ${{inputs.application_name}}"
           echo "run_validation  ${{inputs.run_validation}}"
+          echo "$GITHUB_OUTPUT"
           
         
