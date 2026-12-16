@@ -21,7 +21,21 @@ jobs:
           else
             export validation_status=skipped
           fi
-          echo $validation_status
+          echo "$validation_status">>$GITHUB_OUTPUT
+
+     summary:
+       needs: validate
+       runs-on: ubuntu-latest
+       steps:
+         - name: summary messsage 
+           run: |
+             if [ $validation_status==success ]; then
+               echo "Final execution done...."
+             fi
+        
+      
+
+          
            
           
         
